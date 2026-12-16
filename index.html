@@ -9,25 +9,13 @@
 <body>
 <header class="bar">
   <div class="wrap">
-    <h1>
-      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
-        <rect width="34" height="34" rx="10" fill="currentColor"/>
-        <g stroke="white" stroke-width="1.6">
-          <ellipse cx="17" cy="11" rx="8" ry="3.3"/>
-          <path d="M9 11v12a8 3.3 0 0 0 16 0V11M9 17a8 3.3 0 0 0 16 0"/>
-        </g>
-      </svg>
-      CS 6422 <span>Exam prep</span>
-    </h1>
-    <div class="progress">
-      <span id="progress" role="status"></span>
-      <div class="track"><div id="fill"></div></div>
-    </div>
+    <span class="title">CS 6422 practice</span>
+    <nav class="tabs" id="tabs" aria-label="Question sets"></nav>
+    <span class="progress" id="progress"></span>
   </div>
 </header>
 
 <main class="wrap">
-  <nav class="tabs" id="tabs" aria-label="Question sets"></nav>
   <div id="quiz"></div>
   <div class="submit-row">
     <button type="button" id="reset">Reset answers in this set</button>
