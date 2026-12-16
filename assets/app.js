@@ -54,7 +54,7 @@
   function tabs() {
     var nav = document.getElementById("tabs");
     window.SETS.forEach(function (s) {
-      var a = el("a", "", s.title + ' <span class="count">' + s.questions.length + "</span>");
+      var a = el("a", "", s.title.split(" · ")[0]);
       a.href = "#" + s.id;
       a.dataset.id = s.id;
       nav.appendChild(a);
@@ -67,7 +67,10 @@
     quiz.innerHTML = "";
     set.parts.forEach(function (part) {
       var range = part.from === part.to ? "Question " + part.from : "Questions " + part.from + "–" + part.to;
-      quiz.appendChild(el("div", "part-head", "<h2>" + part.name + "</h2><p>" + range + " · " + part.note + "</p>"));
+      var title = part.name.replace(" · True/False", "");
+      var detail = set.id === "modules" ? "True or false · Mixed topics" : range + " · " + part.note;
+      if (set.id === "papers") detail = "True or false · " + detail;
+      quiz.appendChild(el("div", "part-head", "<h2>" + title + "</h2><p>" + detail + "</p>"));
       set.questions.slice(part.from - 1, part.to).forEach(function (q) { quiz.appendChild(card(q)); });
     });
     set.questions.forEach(paint);
@@ -108,6 +111,8 @@
       var group = el("div", "tf");
       [true, false].forEach(function (v) {
         var b = el("button", "", label(v));
+        var mark = v ? "M3 8l3 3 7-7" : "M4 4l8 8M12 4l-8 8";
+        b.insertAdjacentHTML("afterbegin", '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="' + mark + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>');
         b.type = "button";
         b.dataset.value = String(v);
         b.addEventListener("click", function () {
@@ -161,6 +166,7 @@
 
   function progress() {
     var done = set.questions.filter(isGraded).length;
+    document.getElementById("fill").style.width = (100 * done / set.questions.length) + "%";
     document.getElementById("progress").textContent = done + " / " + set.questions.length + " answered";
   }
 
